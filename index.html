@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hibiscus — interactive 3D flower</title>
+  <meta name="description" content="A procedurally generated, realistic 3D hibiscus you can rotate, bloom, recolour and touch. Built with Three.js.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-label="Interactive 3D hibiscus flower" role="img"></canvas>
+
+  <header class="title">
+    <h1>Hibiscus</h1>
+    <p>Hibiscus rosa-sinensis, grown from code</p>
+  </header>
+
+  <div id="loading" class="loading">Growing petals…</div>
+  <div id="error" class="error" hidden>
+    <strong>WebGL isn’t available.</strong>
+    <span>Try a recent version of Chrome, Firefox, Safari or Edge with hardware acceleration on.</span>
+  </div>
+
+  <aside class="panel" id="panel">
+    <div class="row">
+      <label for="bloom">Bloom</label>
+      <input type="range" id="bloom" min="0.12" max="1" step="0.005" value="0.15">
+    </div>
+
+    <div class="swatches" id="swatches" role="group" aria-label="Petal colour"></div>
+
+    <div class="buttons">
+      <button type="button" id="btnBloom">Replay bloom</button>
+      <button type="button" id="btnRotate" aria-pressed="true">Auto-rotate</button>
+      <button type="button" id="btnWind" aria-pressed="false">Breeze</button>
+      <button type="button" id="btnDew" aria-pressed="true">Dew</button>
+      <button type="button" id="btnReset">Reset view</button>
+      <button type="button" id="btnShot">Save image</button>
+    </div>
+
+    <p class="hint">Drag to orbit, scroll or pinch to zoom, right-drag to pan. Tap a petal to make it tremble.</p>
+  </aside>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
